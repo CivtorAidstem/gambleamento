@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://u4xnm261cljc"]
+
+[ext_resource type="PackedScene" uid="uid://bn65c67ajh32m" path="res://player.tscn" id="1_qiapb"]
+[ext_resource type="PackedScene" uid="uid://ic21pq6nytkj" path="res://parede.tscn" id="2_4di5k"]
+[ext_resource type="PackedScene" uid="uid://cp3k80ippdvp0" path="res://npc_base.tscn" id="3_pvv4l"]
+
+[sub_resource type="Curve2D" id="Curve2D_d1slq"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 640, 0, 0, 0, 0, 0, 640, 256, 0, 0, 0, 0, 384, 256, 0, 0, 0, 0, 384, 0, 0, 0, 0, 0, 640, 0)
+}
+point_count = 5
+
+[node name="testiculo" type="Node2D" unique_id=809427427]
+
+[node name="player" parent="." unique_id=188010124 instance=ExtResource("1_qiapb")]
+position = Vector2(158, 86)
+
+[node name="parede" parent="." unique_id=38180454 instance=ExtResource("2_4di5k")]
+position = Vector2(512, 128)
+
+[node name="Path2D" type="Path2D" parent="." unique_id=1038652891]
+curve = SubResource("Curve2D_d1slq")
+
+[node name="npc_base" parent="Path2D" unique_id=7218267 instance=ExtResource("3_pvv4l")]
+position = Vector2(640, 0)
+rotation = 1.5707964

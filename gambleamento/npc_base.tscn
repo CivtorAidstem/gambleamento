@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cp3k80ippdvp0"]
+
+[ext_resource type="Script" uid="uid://b0rsjo6ewb0cw" path="res://npc_base.gd" id="1_6txx1"]
+[ext_resource type="Texture2D" uid="uid://ot073d8q4rs0" path="res://icon.svg" id="1_tmksl"]
+[ext_resource type="Script" uid="uid://cs2rxfwrh4e5f" path="res://npc.gd" id="2_s6gr2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_tmksl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 64.0
+height = 128.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yf5fn"]
+radius = 8.0
+height = 128.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d0u6y"]
+radius = 96.0
+
+[node name="npc_base" type="PathFollow2D" unique_id=7218267]
+script = ExtResource("1_6txx1")
+
+[node name="npc" type="CharacterBody2D" parent="." unique_id=1991215821]
+rotation = -1.5707964
+script = ExtResource("2_s6gr2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="npc" unique_id=1208375915]
+sprite_frames = SubResource("SpriteFrames_yf5fn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="npc" unique_id=1814612245]
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="parada" type="Area2D" parent="npc" unique_id=1414483139]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="npc/parada" unique_id=1295590994]
+position = Vector2(0, 72)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_yf5fn")
+
+[node name="conversa" type="Area2D" parent="npc" unique_id=1042970071]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="npc/conversa" unique_id=1430908556]
+shape = SubResource("CircleShape2D_d0u6y")
+
+[connection signal="body_entered" from="npc/parada" to="." method="_on_parada_body_entered"]
+[connection signal="body_exited" from="npc/parada" to="." method="_on_parada_body_exited"]
+[connection signal="body_entered" from="npc/conversa" to="npc" method="_on_conversa_body_entered"]
+[connection signal="body_exited" from="npc/conversa" to="npc" method="_on_conversa_body_exited"]
